@@ -63,7 +63,7 @@ public class GetOffMyLawn implements ModInitializer, LevelComponentInitializer {
 
     @Override
     public void onInitialize() {
-        MixinEnvironment.getCurrentEnvironment().audit();
+        //MixinEnvironment.getCurrentEnvironment().audit();
         CardboardWarning.checkAndAnnounce();
         GOMLBlocks.init();
         GOMLItems.init();

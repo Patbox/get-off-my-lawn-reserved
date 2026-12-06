@@ -1,16 +1,12 @@
 package draylar.goml.other;
 
 import java.net.URI;
-import java.security.Permission;
 
-import com.jamieswhiteshirt.rtree3i.RTreeMap;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import draylar.goml.GetOffMyLawn;
-import draylar.goml.api.Claim;
-import draylar.goml.api.ClaimBox;
 import draylar.goml.api.ClaimUtils;
 import draylar.goml.api.DataKey;
 import draylar.goml.api.event.ClaimEvents;
@@ -21,6 +17,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.ParseContext;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.GameProfileArgument;
 import net.minecraft.core.BlockPos;
@@ -43,8 +40,6 @@ import org.jetbrains.annotations.ApiStatus;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -394,8 +389,11 @@ public class ClaimCommand {
         player.sendSystemMessage(Component.literal("[").withStyle(ChatFormatting.DARK_GRAY).append(Component.literal("Get Off My Lawn").setStyle(Style.EMPTY.withColor(0xa1ff59))).append("]"), false);
         player.sendSystemMessage(Component.literal("-------------------------------------").withStyle(ChatFormatting.DARK_GRAY), false);
 
-        for (var cmd : context.getSource().getServer().getCommands().getDispatcher().findNode(Collections.singleton("goml")).getChildren()) {
-            if (cmd.canUse(context.getSource())) {
+        var parse = ParseContext.of(context.getSource());
+        var result = context.getSource().getServer().getCommands().parseBox().parse("goml", parse);
+
+        for (var cmd : context.getSource().getServer().getCommands().parseBox().getSmartUsage(result, parse).keySet()) {
+            if (cmd.canUse(parse)) {
                 player.sendSystemMessage(write.apply(cmd.getName()), false);
             }
         }

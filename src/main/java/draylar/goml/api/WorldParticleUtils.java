@@ -22,7 +22,7 @@ public class WorldParticleUtils {
 
             double interval = 1;
             if (length > 0) {
-                interval = Mth.clamp(length / Math.min(maxCount, length), 1, maxInterval);
+                interval = Math.clamp(length / Math.min(maxCount, length), 1, maxInterval);
             }
 
             double steps = (length + interval - 1) / interval;
